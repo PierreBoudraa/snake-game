@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Bande à Moustache
 
-## Getting Started
+Un jeu de serpent dans l'univers **Chats contre Chiens** : Duc Moustache recrute tous les chats du salon. Chaque poisson attire un nouveau chaton dans la file… mais les chiens de Brutus rôdent sur le tapis.
 
-First, run the development server:
+![Aperçu du jeu](public/screenshots/apercu.png)
+
+## Contrôles
+
+- **Flèches / ZQSD** (ou glisser sur mobile) : diriger la bande
+- **P / Échap** : pause · **M** : couper le son
+
+## Ce qu'il y a dedans
+
+- Déplacement fluide (interpolé entre les cases) et file d'attente des virages : plus de demi-tours ratés
+- Combos (jusqu'à x5) si on enchaîne les poissons
+- Poisson doré (bonus temporaire) et pelote de laine (ralenti)
+- Niveaux : tous les 8 poissons, des cartons et des plantes apparaissent, puis des chiens qui patrouillent
+- Écran titre animé (la bande joue toute seule), record sauvegardé, sons et musique synthétisés
+
+## Lancer le projet
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technique
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js + TypeScript, rendu Canvas 2D, boucle à pas fixe (120 Hz). Le moteur partagé (`app/engine`) et l'écran de menu (`app/components/GameShell.tsx`) sont communs à tous les jeux de l'univers.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Crédits
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Personnages : planches « Chats contre Chiens » (dossier `dessins`), découpées en sprites dans `public/art`.
+- Police : Luckiest Guy, Astigmatic — licence Apache 2.0 (`public/fonts/LuckiestGuy-LICENSE.txt`).
